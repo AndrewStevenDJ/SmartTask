@@ -1,4 +1,3 @@
-import 'package:smart_task_manager/core/utils/result.dart';
 import 'package:smart_task_manager/features/tasks/domain/entities/task.dart';
 import 'package:smart_task_manager/features/tasks/domain/repositories/tasks_repository.dart';
 
@@ -10,14 +9,12 @@ class GetTaskDetails {
   final TasksRepository _repository;
 
   /// Execute the use case
-  Future<Result<Task>> call(String taskId) {
+  Future<Task> call(int taskId) {
     // Here you could add validation logic
-    if (taskId.trim().isEmpty) {
-      return Future.value(
-        Failure(Exception('Task ID cannot be empty')),
-      );
+    if (taskId <= 0) {
+      throw Exception('Task ID must be positive');
     }
 
-    return _repository.getTaskById(taskId);
+    return _repository.getTaskDetails(taskId);
   }
 }

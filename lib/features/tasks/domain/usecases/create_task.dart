@@ -1,4 +1,3 @@
-import 'package:smart_task_manager/core/utils/result.dart';
 import 'package:smart_task_manager/features/tasks/domain/entities/task.dart';
 import 'package:smart_task_manager/features/tasks/domain/repositories/tasks_repository.dart';
 
@@ -10,22 +9,12 @@ class CreateTask {
   final TasksRepository _repository;
 
   /// Execute the use case
-  Future<Result<Task>> call({
-    required String title,
-    required String description,
-    DateTime? dueDate,
-  }) {
+  Future<Task> call(Task task) {
     // Here you could add validation logic before calling the repository
-    if (title.trim().isEmpty) {
-      return Future.value(
-        Failure(Exception('Title cannot be empty')),
-      );
+    if (task.title.trim().isEmpty) {
+      throw Exception('Title cannot be empty');
     }
 
-    return _repository.createTask(
-      title: title,
-      description: description,
-      dueDate: dueDate,
-    );
+    return _repository.createTask(task);
   }
 }

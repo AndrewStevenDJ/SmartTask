@@ -2,18 +2,16 @@
 /// This represents the core business concept of a Task
 class Task {
   const Task({
-    required this.id,
+    this.id,
     required this.title,
     required this.description,
-    this.dueDate,
-    required this.createdAt,
+    this.completed = false,
   });
 
-  final String id;
+  final int? id;
   final String title;
   final String description;
-  final DateTime? dueDate;
-  final DateTime createdAt;
+  final bool completed;
 
   @override
   bool operator ==(Object other) {
@@ -22,10 +20,24 @@ class Task {
         other.id == id &&
         other.title == title &&
         other.description == description &&
-        other.dueDate == dueDate &&
-        other.createdAt == createdAt;
+        other.completed == completed;
   }
 
   @override
-  int get hashCode => Object.hash(id, title, description, dueDate, createdAt);
+  int get hashCode => Object.hash(id, title, description, completed);
+
+  Task copyWith({
+    int? id,
+    String? title,
+    String? description,
+    bool? completed,
+  }) {
+    return Task(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      completed: completed ?? this.completed,
+    );
+  }
 }
+
