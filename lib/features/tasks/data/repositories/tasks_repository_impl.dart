@@ -15,18 +15,9 @@ class TasksRepositoryImpl implements TasksRepository {
   Future<Task> createTask(Task task) async {
     try {
       final taskModel = await _remoteDataSource.createTask(
-        TaskModel(
-          title: task.title,
-          description: task.description,
-          completed: task.completed,
-        ),
+        TaskModel.fromEntity(task),
       );
-      return Task(
-        id: taskModel.id,
-        title: taskModel.title,
-        description: taskModel.description,
-        completed: taskModel.completed,
-      );
+      return taskModel.toEntity();
     } on NetworkException {
       rethrow;
     } catch (e) {
@@ -38,12 +29,7 @@ class TasksRepositoryImpl implements TasksRepository {
   Future<Task> getTaskDetails(int taskId) async {
     try {
       final taskModel = await _remoteDataSource.getTaskDetails(taskId);
-      return Task(
-        id: taskModel.id,
-        title: taskModel.title,
-        description: taskModel.description,
-        completed: taskModel.completed,
-      );
+      return taskModel.toEntity();
     } on NetworkException {
       rethrow;
     } catch (e) {
@@ -55,16 +41,7 @@ class TasksRepositoryImpl implements TasksRepository {
   Future<List<Task>> getAllTasks() async {
     try {
       final taskModels = await _remoteDataSource.getAllTasks();
-      return taskModels
-          .map(
-            (model) => Task(
-              id: model.id,
-              title: model.title,
-              description: model.description,
-              completed: model.completed,
-            ),
-          )
-          .toList();
+      return taskModels.map((model) => model.toEntity()).toList();
     } on NetworkException {
       rethrow;
     } catch (e) {

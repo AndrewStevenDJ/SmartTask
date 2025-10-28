@@ -26,8 +26,19 @@ class TasksRemoteDataSource {
   // GET: Fetch all tasks
   Future<List<TaskModel>> getAllTasks() async {
     final response = await _dioClient.get('/posts');
-    return (response.data as List<dynamic>)
-        .map((json) => TaskModel.fromJson(json as Map<String, dynamic>))
+    final data = response.data;
+    
+    if (data is! List) {
+      throw Exception('Expected List but got ${data.runtimeType}');
+    }
+    
+    return (data as List<dynamic>)
+        .map((json) {
+          if (json is! Map<String, dynamic>) {
+            throw Exception('Expected Map but got ${json.runtimeType}');
+          }
+          return TaskModel.fromJson(json);
+        })
         .toList();
   }
 }

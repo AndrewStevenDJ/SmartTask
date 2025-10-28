@@ -12,6 +12,12 @@ class Task {
   final String title;
   final String description;
   final bool completed;
+  
+  /// Display title with fallback
+  String get displayTitle => title.isEmpty ? 'Sin título' : title;
+  
+  /// Display description with fallback
+  String get displayDescription => description.isEmpty ? 'Sin descripción' : description;
 
   @override
   bool operator ==(Object other) {

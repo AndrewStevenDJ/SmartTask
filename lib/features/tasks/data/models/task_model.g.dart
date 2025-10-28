@@ -6,17 +6,18 @@ part of 'task_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_TaskModel _$TaskModelFromJson(Map<String, dynamic> json) => _TaskModel(
+TaskModel _$TaskModelFromJson(Map<String, dynamic> json) => TaskModel(
+  title: json['title'] as String?,
+  description: json['body'] as String?,
   id: (json['id'] as num?)?.toInt(),
-  title: json['title'] as String,
-  description: json['description'] as String,
+  userId: (json['userId'] as num?)?.toInt(),
   completed: json['completed'] as bool? ?? false,
 );
 
-Map<String, dynamic> _$TaskModelToJson(_TaskModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'description': instance.description,
-      'completed': instance.completed,
-    };
+Map<String, dynamic> _$TaskModelToJson(TaskModel instance) => <String, dynamic>{
+  'id': instance.id,
+  'userId': instance.userId,
+  'title': instance.title,
+  'body': instance.description,
+  'completed': instance.completed,
+};
